@@ -30,9 +30,16 @@ void emitFunctionSignature(std::ostringstream &output,
                            const FunctionDeclaration &function) {
   output << "mini::Value " << generatedFunctionName(function.resolved_id.value())
          << '(';
-  if (!function.parameters.empty()) {
-    // TODO WEEK09: emit comma-separated by-value parameter declarations.
-    throw CompileError(Phase::Codegen, "TODO WEEK09: implement parameter emission");
+  // Same helper writes prototypes and definitions, so they always agree.
+  for (std::size_t index = 0; index < function.parameters.size(); ++index) {
+    // ", " between parameters, never before the first.
+    if (index > 0) {
+      output << ", ";
+    }
+    // By value (no &): each call gets its own copy, e.g. each recursive sum(n).
+    output << "[[maybe_unused]] mini::Value "
+           << generatedVariableName(
+                  function.parameters[index].resolved_id.value());
   }
   output << ')';
 }
@@ -100,9 +107,14 @@ public:
 
   void emitStatement(const Statement &statement,
                      const std::size_t indentation = 2) {
-    if (std::holds_alternative<ReturnStatement>(statement.node)) {
-      // TODO WEEK09: emit the expression and a C++ return statement.
-      throw CompileError(Phase::Codegen, "TODO WEEK09: implement return emission");
+    // get_if (not holds_alternative) so we can reach the returned expression.
+    if (const auto *ret = std::get_if<ReturnStatement>(&statement.node)) {
+      // Write the lines that compute the value, then use its temporary.
+      const auto value = emitExpression(ret->expression, indentation);
+      // Return 1: TEXT in the generated C++; ends the Mini call when it runs.
+      writeLine(indentation, "return " + value + ";");
+      // Return 2: ends this compiler function now.
+      return;
     }
 
     if (const auto *print = std::get_if<PrintStatement>(&statement.node)) {
@@ -209,9 +221,14 @@ private:
                              const std::size_t indentation) {
     if (const auto *call = std::get_if<CallExpression>(&expression.node)) {
       std::string arguments;
-      if (!call->arguments.empty()) {
-        // TODO WEEK09: emit argument temporaries from left to right.
-        throw CompileError(Phase::Codegen, "TODO WEEK09: implement argument emission");
+      for (const auto &argument : call->arguments) {
+        // Compute each argument into its own temporary first, left to right,
+        // so mark(1) runs before mark(2) whatever order C++ would pick.
+        const auto value = emitExpression(argument, indentation);
+        if (!arguments.empty()) {
+          arguments += ", ";
+        }
+        arguments += value;
       }
       return emitTemporary(generatedFunctionName(call->resolved_id.value()) +
                                "(" + arguments + ")",

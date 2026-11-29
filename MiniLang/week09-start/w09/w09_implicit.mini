@@ -1,0 +1,11 @@
+fun show() { print 7; }
+fun main() { print show(); }
+// ---------------------------------------------------------------------------
+// w09_implicit.mini  (PDF section 8, saved there as implicit.mini)
+// baseline: no parameters and no return.
+//
+// Try:  minic run w09/w09_implicit.mini   -> 7
+//                                            nil
+//
+// Same result before AND after the edit. show prints 7, reaches its end and
+// returns nil through the supplied "return mini::Value{};" line. main prints it.

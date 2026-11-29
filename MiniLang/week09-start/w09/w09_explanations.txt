@@ -1,0 +1,55 @@
+Week 09 Explanations
+
+1. Before and after
+
+Before: functions without parameters and without return already worked.
+fun show() { print 7; } printed 7, then nil. Any function with a parameter
+passed check, but cpp and run failed with "codegen: TODO WEEK09: implement
+parameter emission".
+After: twice(6) prints only 12, sum(3) prints 6, and show() still prints 7 and
+nil. check is unchanged, because it stops before code generation.
+
+2. What I changed (src\codegen.cpp) and why the order matters
+
+- emitFunctionSignature: loops over the parameters in order. It writes ", "
+  before every parameter except the first, then "[[maybe_unused]] mini::Value"
+  and the parameter's generated name. Parameters are by value, so each call
+  (each recursive sum) gets its own copy. Prototypes and definitions use this
+  same function, so they always match.
+- call arguments: for each argument, emitExpression writes the lines that
+  compute it and gives back a temporary. Those names are joined with ", " and
+  used in the call. Every argument is computed before the call, left to right.
+- return: computes the expression, then writes "return <temp>;" and returns
+  from the handler.
+
+The parameter part had to come first: every prototype is written before any
+body, so the parameter TODO hid the other two.
+
+Edge cases: return stops the function, so "unreachable" is never printed.
+Recursion gives 6, and the base case leaves the whole call. A return inside an
+if inside a for exits the function (1, not 99). combine(mark(1), mark(2))
+prints 1, 2, 12, which shows left-to-right arguments. A function with a
+parameter but no return still works (8, then nil). An uncalled function is
+still generated (prints 9).
+
+3. A rejected example
+
+fun one(x) { return x; } called as one() fails in the resolve phase:
+"function 'one' expects 1 arguments but got 0". This happens before code
+generation, so my code never runs for it. That is expected: the resolver
+already checks argument counts, and code generation can assume every call is
+valid.
+
+4. Prototypes, argument order, return value vs exit status
+
+Prototypes and definitions agree because both are written by
+emitFunctionSignature, so a call to a later function (main calling sum)
+matches. Argument temporaries keep left-to-right order. Writing
+f(mark(1), mark(2)) straight into C++ would let the C++ compiler pick the order.
+A returned Mini value is a mini::Value given back to the caller (twice returns
+12 to main). The process exit status is separate: the generated main still
+exits with 0.
+
+There are two returns. The one my code writes as text ("return mini_temp_2;")
+ends the Mini function call later, when the program runs. The plain return;
+in my compiler code ends emitStatement now, while generating.

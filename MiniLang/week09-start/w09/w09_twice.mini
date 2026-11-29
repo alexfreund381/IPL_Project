@@ -1,0 +1,19 @@
+fun twice(x) { return x + x; print "unreachable"; }
+fun main() { print twice(6); }
+// ---------------------------------------------------------------------------
+// w09_twice.mini  (PDF section 7, saved there as twice.mini)
+// return sends the value back and stops the function.
+//
+// Try:  minic check w09/w09_twice.mini   -> no output, exit 0 (before AND after)
+//       minic run   w09/w09_twice.mini   -> 12   (never "unreachable")
+//       minic cpp   w09/w09_twice.mini   -> twice's body starts with:
+//         const mini::Value mini_temp_0 = mini_variable_0;
+//         const mini::Value mini_temp_1 = mini_variable_0;
+//         const mini::Value mini_temp_2 = mini::addValues(mini_temp_0, mini_temp_1);
+//         return mini_temp_2;
+//
+// Before the edit: cpp/run fail with "codegen: TODO WEEK09: implement parameter
+// emission", because twice has a parameter and every prototype is written first.
+//
+// The print after the return is still written into the C++, but the program
+// never reaches it. 12 is the Value returned to main; the process still exits 0.

@@ -1,0 +1,20 @@
+fun max(a, b) {
+  if (a > b) { return a; }
+  return b;
+}
+fun main() { print max(3, max(7, 5)); }
+// ---------------------------------------------------------------------------
+// w09_max.mini - my own example: two parameters, a call used as an argument,
+// and an early return.
+//
+// Prediction: the arguments are computed left to right, so 3 first, then
+// max(7, 5). Inside that call 7 > 5, so it returns 7 early. Then max(3, 7)
+// skips the if and returns b = 7.
+//
+// Try:  minic run w09/w09_max.mini   -> 7
+//       minic cpp w09/w09_max.mini   -> the signature has two parameters
+//         separated by ", ", and main computes the inner call first:
+//         mini_temp_3 = mini_function_0(mini_temp_1, mini_temp_2);   // max(7, 5)
+//         mini_temp_4 = mini_function_0(mini_temp_0, mini_temp_3);   // max(3, ...)
+//
+// Before the edit: "codegen: TODO WEEK09: implement parameter emission".
