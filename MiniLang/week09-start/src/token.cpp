@@ -34,10 +34,16 @@ std::string_view tokenKindName(const TokenKind kind) noexcept {
     return "SEMICOLON";
   case TokenKind::Plus:
     return "PLUS";
+  case TokenKind::PlusEqual:
+    return "PLUS_EQUAL";
   case TokenKind::Minus:
     return "MINUS";
+  case TokenKind::MinusEqual:
+    return "MINUS_EQUAL";
   case TokenKind::Star:
     return "STAR";
+  case TokenKind::StarEqual:
+    return "STAR_EQUAL";
   case TokenKind::Slash:
     return "SLASH";
   case TokenKind::Bang:

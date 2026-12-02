@@ -123,7 +123,9 @@ private:
     if (match(TokenKind::LeftBrace)) {
       return blockStatement(previous());
     }
-    if (check(TokenKind::Identifier) && checkNext(TokenKind::Equal)) {
+    if (check(TokenKind::Identifier) &&
+        (checkNext(TokenKind::Equal) || checkNext(TokenKind::PlusEqual) ||
+         checkNext(TokenKind::MinusEqual) || checkNext(TokenKind::StarEqual))) {
       return assignmentStatement();
     }
     return expressionStatement();
@@ -212,8 +214,23 @@ private:
   Statement assignmentWithoutSemicolon() {
     const auto &name = consume(TokenKind::Identifier,
                                "expected assignment target");
-    consume(TokenKind::Equal, "expected '=' after assignment target");
+    std::optional<BinaryOperator> compound;
+    if (match(TokenKind::PlusEqual)) {
+      compound = BinaryOperator::Add;
+    } else if (match(TokenKind::MinusEqual)) {
+      compound = BinaryOperator::Subtract;
+    } else if (match(TokenKind::StarEqual)) {
+      compound = BinaryOperator::Multiply;
+    } else {
+      consume(TokenKind::Equal, "expected '=' after assignment target");
+    }
     auto value = expression();
+    if (compound) {
+      // Desugar `x op= e` into `x = x op e`.
+      value = binaryExpression(
+          Expression{name.span, VariableExpression{name.lexeme, std::nullopt}},
+          *compound, std::move(value));
+    }
     const auto span = spanFrom(name.span, value.span);
 
     return Statement{span, AssignmentStatement{name.lexeme, name.span,

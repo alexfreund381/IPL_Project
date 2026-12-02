@@ -126,13 +126,13 @@ private:
       addToken(TokenKind::Semicolon);
       return;
     case '+':
-      addToken(TokenKind::Plus);
+      addToken(match('=') ? TokenKind::PlusEqual : TokenKind::Plus);
       return;
     case '-':
-      addToken(TokenKind::Minus);
+      addToken(match('=') ? TokenKind::MinusEqual : TokenKind::Minus);
       return;
     case '*':
-      addToken(TokenKind::Star);
+      addToken(match('=') ? TokenKind::StarEqual : TokenKind::Star);
       return;
     case '!':
       addToken(match('=') ? TokenKind::BangEqual : TokenKind::Bang);

@@ -1,0 +1,32 @@
+fun main() {
+  var score = 10;
+  score += 5;
+  print score;
+  score -= 3;
+  print score;
+  score *= 1 + 1;
+  print score;
+  var total = 0;
+  for (var i = 1; i < 5; i += 1) { total += i * i; }
+  print total;
+}
+// ---------------------------------------------------------------------------
+// w09_compound.mini - my own example: the new compound assignment operators
+// +=, -= and *= as statements and as a for-loop update.
+//
+// Prediction: each x op= e is parsed as x = x op e, so score goes
+// 10 -> 15 -> 12 -> 24. The right-hand side stays one subtree, so
+// score *= 1 + 1 is score * (1 + 1) = 24, not score * 1 + 1 = 13.
+// i += 1 works in the for update because it uses the same assignment parser.
+// total adds up 1 + 4 + 9 + 16 = 30.
+//
+// Try:  minic run    w09/w09_compound.mini   -> 15
+//                                               12
+//                                               24
+//                                               30
+//       minic tokens w09/w09_compound.mini   -> PLUS_EQUAL 3:9 "+="
+//       minic ast    w09/w09_compound.mini   -> the long form, e.g.
+//         (assign score (binary + (variable score) (number 5)))
+//
+// Before the feature: "w09/w09_compound.mini:3:10: parse: expected expression",
+// exit 1. The lexer read += as PLUS then EQUAL, and = cannot start an expression.

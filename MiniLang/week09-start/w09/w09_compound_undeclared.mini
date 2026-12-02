@@ -1,0 +1,18 @@
+fun main() {
+  total += 1;
+  print total;
+}
+// ---------------------------------------------------------------------------
+// w09_compound_undeclared.mini - rejected on purpose: a compound assignment
+// to a variable that was never declared.
+//
+// Try:  minic check w09/w09_compound_undeclared.mini
+//         -> w09/w09_compound_undeclared.mini:2:3: resolve: unknown variable 'total'
+//            exit 1
+//
+// Before the feature: "2:10: parse: expected expression", exit 1. It failed
+// earlier, at the parser, pointing at the = of +=.
+//
+// After: it now parses, and total += 1 becomes total = total + 1. The resolver
+// rejects it with its usual message, pointing at total (column 3). No new error
+// code was needed: the desugared assignment gets the existing resolver check.
