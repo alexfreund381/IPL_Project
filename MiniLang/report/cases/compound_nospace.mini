@@ -1,0 +1,24 @@
+fun main() {
+  var x = 5;
+  x-=-1;
+  print x;
+  x=-1;
+  print x;
+  x*=x;
+  print x;
+}
+// ---------------------------------------------------------------------------
+// compound_nospace.mini - boundary case for the lexer: operators written
+// with no spaces, next to a unary minus.
+//
+// Prediction: x-=-1 lexes as MINUS_EQUAL then MINUS, so x = 5 - (-1) = 6.
+// x=-1 must still be a plain assignment of -1 (EQUAL then MINUS), so the old
+// meaning is unchanged. x*=x is x * x = 1.
+//
+// Try:  minic run    cases/compound_nospace.mini   -> 6
+//                                                     -1
+//                                                     1
+//       minic tokens cases/compound_nospace.mini   -> line 3:
+//         IDENTIFIER 3:3 "x"  MINUS_EQUAL 3:4 "-="  MINUS 3:6 "-"  NUMBER 3:7 "1"
+//
+// Before the feature: "3:5: parse: expected expression", exit 1.

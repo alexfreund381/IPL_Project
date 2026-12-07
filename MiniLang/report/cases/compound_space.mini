@@ -1,0 +1,16 @@
+fun main() {
+  var a = 1;
+  a + = 2;
+  print a;
+}
+// ---------------------------------------------------------------------------
+// compound_space.mini - rejected on purpose: a space inside the operator.
+//
+// Try:  minic check cases/compound_space.mini
+//         -> cases/compound_space.mini:3:7: parse: expected expression
+//            exit 1
+//
+// += is one token only when the two characters touch. Here the lexer gives
+// PLUS 3:5 then EQUAL 3:7, so the statement is read as the expression a + ...
+// and = cannot start an expression. Same error before and after the feature,
+// which shows the change did not loosen the existing syntax.

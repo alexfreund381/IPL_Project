@@ -31,3 +31,4 @@ Desktop.ini
 *.log
 # MiniLang build output (some week folders ship without their own .gitignore)
 MiniLang/*/build/
+~$*

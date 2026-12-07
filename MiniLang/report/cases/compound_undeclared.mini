@@ -3,11 +3,11 @@ fun main() {
   print total;
 }
 // ---------------------------------------------------------------------------
-// w09_compound_undeclared.mini - rejected on purpose: a compound assignment
+// compound_undeclared.mini - rejected on purpose: a compound assignment
 // to a variable that was never declared.
 //
-// Try:  minic check w09/w09_compound_undeclared.mini
-//         -> w09/w09_compound_undeclared.mini:2:3: resolve: unknown variable 'total'
+// Try:  minic check cases/compound_undeclared.mini
+//         -> cases/compound_undeclared.mini:2:3: resolve: unknown variable 'total'
 //            exit 1
 //
 // Before the feature: "2:10: parse: expected expression", exit 1. It failed

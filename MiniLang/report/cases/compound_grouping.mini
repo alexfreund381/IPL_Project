@@ -1,0 +1,26 @@
+fun main() {
+  var a = 4;
+  a *= 1 + 2;
+  print a;
+  var b = 4;
+  b = b * 1 + 2;
+  print b;
+  var c = 10;
+  c -= 2 - 5;
+  print c;
+}
+// ---------------------------------------------------------------------------
+// compound_grouping.mini - boundary case: the right-hand side has its own
+// operator, so the grouping decides the answer.
+//
+// Prediction: the whole right side is one subtree, so a *= 1 + 2 is
+// a * (1 + 2) = 12. Writing it out by hand without brackets (b = b * 1 + 2)
+// gives 6, because * binds tighter. c -= 2 - 5 is 10 - (2 - 5) = 13, not 3.
+//
+// Try:  minic run cases/compound_grouping.mini   -> 12
+//                                                   6
+//                                                   13
+//       minic ast cases/compound_grouping.mini   ->
+//         (assign a (binary * (variable a) (binary + (number 1) (number 2))))
+//
+// Before the feature: "3:6: parse: expected expression", exit 1.

@@ -1,0 +1,21 @@
+fun main() {
+  var product = 1;
+  for (var i = 1; i <= 5; i += 1) { product *= i; }
+  print product;
+  var steps = 0;
+  for (var n = 10; n > 0; n -= 4) { steps += 1; }
+  print steps;
+}
+// ---------------------------------------------------------------------------
+// compound_factorial.mini - ordinary case: compound assignment inside loop
+// bodies and as the for update (Mini has no while keyword, only for).
+//
+// Prediction: product *= i runs for i = 1..5, so 1*2*3*4*5 = 120.
+// n -= 4 takes n through 10, 6, 2 and stops at -2, so the body runs 3 times.
+//
+// Try:  minic run cases/compound_factorial.mini   -> 120
+//                                                    3
+//
+// Before the feature: "3:29: parse: expected '=' after assignment target",
+// exit 1. The for update goes straight to the assignment parser, which only
+// accepted '='.
