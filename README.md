@@ -1,7 +1,7 @@
 # IPL course repository
 
 My Route A work: the Mini compiler
-
+ 
 - `MiniLang/weekNN-start/`: the starter project with my implementation; my explanations are in `wNN/`
 
 - `MiniLang/weekNN-solution/`: the posted solution, unchanged
@@ -27,7 +27,7 @@ cmake --build build
 
 **Language extension: compound assignment (`+=`, `-=`, `*=`)**
 - Code: `MiniLang/week09-start/src/` (`token.hpp`, `token.cpp`, `lexer.cpp`, `parser.cpp`). The parser rewrites `x += e` as `x = x + e`, so the later phases are unchanged.
-- Report: `MiniLang/report/COMPOUND_ASSIGNMENT_REPORT.docx`
+- Report: `MiniLang/report/PL-Report.docx` (PDF copy: `PL-Report.pdf`)
 - Cases: six programs in `MiniLang/report/cases/` (two ordinary, two boundary, two erroneous), each ending with the command to run and its expected output. Every week's course checker gives the same result with and without the change (weeks 5, 7, 8 and 9 pass in full; see section 4 of the report for weeks 3 and 4). Run guide: Appendix C of the report.
 - Regression check: `bash MiniLang/report/regression_check.sh` (from the repository root, in Git Bash) compares the compiler from before and after the change on every existing program, in every mode.
 
